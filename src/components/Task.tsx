@@ -10,14 +10,22 @@ interface TaskProps {
 
 const Task: FC<TaskProps> = ({todo, toggleHandler, deleteHandler}) => {
 
-  const taskClasses = `task-text ${todo.isCompleted && 'completed-task'}`
+  const taskClasses = `task-text ${todo.isCompleted && 'completed-task'}`;
+  const checkboxId = `checkbox-${todo.id}`;
+
   return (
     <div className='task-item'>
-      <input
-        type="checkbox"
-        checked={todo.isCompleted}
-        onChange={() => toggleHandler(todo.id)}
-      />
+      <div className="checkbox-wrapper-26">
+        <input
+          type="checkbox"
+          id={checkboxId}
+          checked={todo.isCompleted}
+          onChange={() => toggleHandler(todo.id)}
+        />
+        <label htmlFor={checkboxId}>
+          <div className="tick_mark"></div>
+        </label>
+      </div>
 
       <span className={taskClasses}>
         {todo.text}
